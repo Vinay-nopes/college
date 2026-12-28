@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#201d49"><meta name="robots" content="noindex"><title>For Viana · New Year 2027</title>
+<style>
+@font-face{font-family:dm;src:url(1.ttf)}@font-face{font-family:f;src:url(3.ttf)}@font-face{font-family:f;src:url(2.ttf);font-style:italic}
+*{box-sizing:border-box}body{margin:0;color:#fff5dd;background:linear-gradient(#201d49,#514478 65%,#ae7597);font:16px dm;min-height:100svh;display:flex;flex-direction:column;overflow-x:hidden}
+header,footer,main{display:flex;align-items:center;justify-content:space-between;width:min(87%,1260px);margin:auto;position:relative}
+header,footer{padding:30px 0}header{font:22px f}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:10px}button:hover{filter:brightness(1.18);transform:translateY(-2px)}
+#menu,#back{font:15px dm;border:1px solid #ffffff54;border-radius:32px;padding:11px 20px}
+article{width:49%;padding:25px 0}small{font:12px dm;letter-spacing:3px;color:#ffd1bc}
+h1{font:normal clamp(52px,6vw,100px)/1.03 f;letter-spacing:-.05em;margin:24px 0}em{color:#ffc7c6}
+p{white-space:pre-line;font:clamp(17px,1.45vw,24px)/1.6 dm;margin:0 0 32px}
+#next{background:#ffd0c6;color:#392340;border-radius:50px;padding:17px 29px;box-shadow:0 6px 24px #311e4733}
+#art{width:51%;position:relative;text-align:center}svg{display:block;width:100%;overflow:visible}#hug{width:100%;animation:float 6s ease-in-out infinite;padding:0}
+@keyframes float{50%{translate:0 -9px}}@keyframes glow{to{opacity:.28}}@keyframes enter{from{opacity:0;translate:0 12px}}
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}i{position:absolute;animation:glow 3s infinite alternate;color:#ffe3ad}
+#dots{display:flex;align-items:center;gap:2px}#dots button{padding:10px 6px}#dots button:before{content:'';display:block;width:6px;height:6px;background:#fff8;border-radius:8px}#dots .here:before{width:25px;background:#ffebca}
+dialog{background:#30284d;color:inherit;border:1px solid #fff4;border-radius:22px;width:min(450px,95%);max-height:85svh}dialog::backdrop{background:#17102ecc}dialog button{display:block;text-align:left;width:100%;border-bottom:1px solid #fff2}
+#seven{display:flex;justify-content:center}#seven button{padding:5px;font-size:clamp(26px,3vw,44px);color:#bea6ef}#seven .lit{color:#fff5cd;text-shadow:0 0 18px #ffdc98}
+img{width:76%;max-height:53svh;object-fit:contain;background:ivory;border:12px solid ivory;border-bottom-width:48px;rotate:4deg}
+@media(max-width:760px){main{flex-direction:column-reverse;text-align:center}article{width:100%;padding:10px 0}#art{width:min(80%,35svh)}header,footer{padding:14px 0}header{font-size:18px}h1{font-size:clamp(39px,10vw,54px);margin:12px 0}p{font-size:16px;margin-bottom:18px}#dots button{padding:10px 2px}#back,#menu{padding:9px 12px}footer{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><link rel="stylesheet" href="love.css"><link rel="stylesheet" href="activities.css"><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="keepsake.css"><link rel="stylesheet" href="rose-intro.css">
+<div id="sky"></div><div id="ambient" aria-hidden="true"></div>
+<header><span>☾ &nbsp;Viana</span><div id="player"><button id="play">Play</button><button id="swap" aria-label="Change recording">⇄</button></div><button id="menu">☰ &nbsp; Chapters</button></header>
+<main><article aria-live="polite"><small></small><h1></h1><p></p><button id="next"></button></article><div id="art"></div></main>
+<footer><button id="back" aria-label="Previous chapter">←</button><div id="dots"></div><span id="count"></span></footer>
+<dialog><button onclick="this.parentNode.close()">× &nbsp; Close</button></dialog>
+<script src="story.js"></script><script src="love.js"></script><script src="activities.js"></script><script src="keepsake.js"></script><script src="app.js"></script><script src="rose-data.js"></script><script src="rose-intro.js"></script></html>

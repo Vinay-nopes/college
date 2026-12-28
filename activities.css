@@ -1,0 +1,74 @@
+/* Ambient snowfall, sakura & maple fall */
+#ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+header,main,footer{z-index:1}
+.amb{position:absolute;top:-10vh;left:var(--x,50%);opacity:0;will-change:transform,opacity;animation:ambFall var(--d,10s) linear var(--delay,0s) infinite}
+.amb.flake{width:var(--s,7px);height:var(--s,7px);border-radius:50%;background:radial-gradient(circle,#fff 0%,#ffeef6cc 55%,transparent 100%);box-shadow:0 0 8px #ffffff88}
+.amb.snow-glyph{font-size:var(--s,13px);color:#fff8f0dd;text-shadow:0 0 6px #ffffff99}
+.amb.petal{width:var(--s,12px);height:calc(var(--s,12px) * 1.35);background:linear-gradient(135deg,#ffdbe6,#ff9eb9);border-radius:70% 10% 70% 35%;box-shadow:0 0 8px #ffb2c966;animation-name:petalFall}
+.amb.leaf{font-size:var(--s,16px);filter:drop-shadow(0 0 5px #ff9f6855);animation-name:petalFall}
+.amb.twinkle{font-size:var(--s,14px);color:#e2c4ff;text-shadow:0 0 10px #c78aff;animation-name:twinkleFloat}
+
+@keyframes ambFall{
+ 0%{transform:translate3d(0,-5vh,0) rotate(0deg);opacity:0}
+ 10%{opacity:var(--o,.75)}
+ 50%{transform:translate3d(var(--drift,28px),52vh,0) rotate(120deg);opacity:var(--o,.75)}
+ 90%{opacity:var(--o,.55)}
+ 100%{transform:translate3d(calc(var(--drift,28px) * -.6),112vh,0) rotate(240deg);opacity:0}
+}
+@keyframes petalFall{
+ 0%{transform:translate3d(0,-5vh,0) rotate(0deg) scale(.9);opacity:0}
+ 10%{opacity:var(--o,.85)}
+ 33%{transform:translate3d(var(--drift,42px),36vh,0) rotate(140deg) scale(1);opacity:var(--o,.85)}
+ 66%{transform:translate3d(calc(var(--drift,42px) * -.7),74vh,0) rotate(260deg) scale(.95);opacity:var(--o,.75)}
+ 100%{transform:translate3d(var(--drift,42px),112vh,0) rotate(400deg) scale(.85);opacity:0}
+}
+@keyframes twinkleFloat{
+ 0%{transform:translate3d(0,0,0) scale(.6);opacity:0}
+ 25%{opacity:var(--o,.7)}
+ 50%{transform:translate3d(var(--drift,20px),26vh,0) scale(1.1);opacity:var(--o,.9)}
+ 75%{opacity:var(--o,.45)}
+ 100%{transform:translate3d(calc(var(--drift,20px) * -.5),54vh,0) scale(.5);opacity:0}
+}
+
+/* Mini activities widget */
+#mini{margin:10px auto 0;max-width:min(100%,390px);padding:10px 14px;border-radius:20px;background:#ffffff14;border:1px solid #ffffff2b;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font:14px/1.45 dm;color:#fff4dc;text-align:center;box-shadow:0 8px 26px #180f2b30}
+#mini:empty{display:none}
+#mini .m-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;margin-top:6px}
+#mini .m-status{display:block;font-size:13px;color:#ffdcc8;min-height:19px}
+#mini .m-btn{font:13px dm;color:#392340;background:#ffd0c6;border:0;border-radius:999px;padding:7px 14px;min-height:34px;box-shadow:0 4px 14px #21133333;transition:transform .18s ease,filter .18s ease,background .18s ease}
+#mini .m-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+#mini .m-btn.alt{background:#ffffff1c;color:#fff4dc;border:1px solid #ffffff38;box-shadow:none}
+#mini .m-btn.done{background:#d7f2dc;color:#274030}
+#mini .m-btn:disabled{opacity:.75;cursor:default;transform:none}
+#mini .m-chip{font:18px dm;min-width:42px;height:40px;padding:0 10px;border-radius:14px;background:#ffffff1c;border:1px solid #ffffff36;color:#fff5dd;display:inline-flex;align-items:center;justify-content:center;transition:transform .2s ease,background .2s ease,opacity .2s ease}
+#mini .m-chip:hover{transform:translateY(-2px) scale(1.06);background:#ffffff2b}
+#mini .m-chip.picked{background:#ffd0c638;border-color:#ffd0c6;transform:scale(.95)}
+#mini .m-chip.heart{font-size:20px;min-width:34px;height:34px;padding:0;border-radius:50%;color:#cdb3f2}
+#mini .m-chip.heart.lit{color:#ff8fb1;background:#ff8fb126;border-color:#ffb3c8;text-shadow:0 0 10px #ff9ebb}
+#mini .m-meter{display:flex;justify-content:center;gap:6px;margin:4px 0 6px;font-size:19px;letter-spacing:2px;color:#fff2}
+#mini .m-meter span.on{color:#ffe6a3;text-shadow:0 0 12px #ffd87a}
+#mini .m-bubble{display:inline-block;max-width:95%;padding:7px 12px;border-radius:14px 14px 14px 4px;background:#fff4ee22;border:1px solid #ffffff2e;color:#fff5e4;font-size:13px;animation:mPop .28s ease}
+#mini .m-stamp{display:inline-block;margin-top:6px;padding:5px 12px;border:1.5px dashed #ffd8c4;border-radius:999px;color:#ffe7cf;font:12px dm;letter-spacing:1.2px;text-transform:uppercase;animation:mPop .32s ease}
+#mini .m-clock{font:600 22px f;letter-spacing:.04em;color:#ffe7b8;margin-right:4px}
+#mini .m-score{font:13px dm;color:#ffe1d0;background:#ffffff14;border-radius:999px;padding:4px 10px}
+#mini .dodge{transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+#mini .m-steam{display:inline-block;margin-left:4px;animation:mSteam 1.4s ease-out infinite}
+#seven.all-lit{filter:drop-shadow(0 0 14px #d6a4ff);animation:mGlow 1.6s ease-in-out infinite alternate}
+@keyframes mPop{from{opacity:0;transform:scale(.9) translateY(4px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes mSteam{0%{opacity:0;transform:translateY(4px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-8px)}}
+@keyframes mGlow{to{filter:drop-shadow(0 0 22px #f2c6ff)}}
+
+/* Subtle page-12 placement tweak so BTS stars stay prominent */
+body[data-page="11"] #mini{padding:7px 12px;margin-top:8px;background:#3a1d6348;border-color:#d8b4ff3d}
+
+@media(max-width:760px){
+ #mini{margin-top:8px;padding:8px 10px;border-radius:16px;font-size:13px}
+ #mini .m-btn{padding:6px 12px;min-height:32px;font-size:12px}
+ #mini .m-chip{min-width:36px;height:36px;font-size:16px;padding:0 8px}
+ #mini .m-chip.heart{min-width:30px;height:30px;font-size:17px}
+ #mini .m-clock{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){
+ #ambient{display:none!important}
+ #mini *{animation:none!important;transition:none!important}
+}
