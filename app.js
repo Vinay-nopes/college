@@ -71,6 +71,7 @@ $('#seven').append(star)
 }}
 if(typeof enhancePage==='function')enhancePage(n)
 if(typeof renderKeepsake==='function')renderKeepsake(n)
+if(typeof syncSurpriseButton==='function')syncSurpriseButton(n)
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('main').animate([{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],380)
 scrollTo(0,0)
 }
@@ -81,6 +82,7 @@ onhashchange=render
 onkeydown=e=>{
 const t=e.target
 if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t?.isContentEditable)return
+if(document.querySelector('#surprise'))return
 if(!modal.open&&!picker.open){
 if(e.key==='ArrowRight')$('#next').click()
 if(e.key==='ArrowLeft')$('#back').click()

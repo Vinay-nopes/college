@@ -180,3 +180,56 @@ dialog{overflow-y:auto;overscroll-behavior:contain}
  #dots{gap:0;max-width:210px}
  #dots button{padding:11px 2px}
 }
+
+/* Mobile-only responsive polish for Surprise Gallery, Clips, Final Video, Outro & Keepsake */
+@media(max-width:760px){
+ #surprise{
+  padding:max(12px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))
+ }
+ .s-inner{gap:8px}
+ .s-title{font-size:clamp(24px,6.8vw,34px)}
+ .sg-viewport{
+  width:100%;
+  height:min(55dvh,450px)
+ }
+ .sg-arrow{width:38px;height:38px}
+ .sg-bar,.s-controls{gap:6px}
+ .sg-hint,.s-note{
+  font-size:11.5px;
+  padding:5px 11px;
+  max-width:96%
+ }
+ .s-clips-panel .s-stage{
+  width:min(94%,340px);
+  aspect-ratio:4 / 5;
+  max-height:58dvh
+ }
+ .s-video-panel .s-stage,
+ .s-outro-stage{
+  width:100%;
+  max-height:58dvh
+ }
+ .s-outro-text{
+  padding:0 12px;
+  font-size:clamp(20px,5.8vw,28px)
+ }
+ #keepsake{
+  margin-bottom:max(18px,env(safe-area-inset-bottom))
+ }
+ #keepsake .ks-swatch{width:28px;height:28px}
+ #keepsake .ks-size{width:32px;height:32px}
+}
+
+@media(max-width:390px){
+ .sg-viewport{height:min(50dvh,390px)}
+ .sg-bar .s-btn,.s-controls .s-btn{
+  padding:7px 10px;
+  font-size:12px;
+  min-height:38px
+ }
+ .sg-zoom-grp button{min-width:34px;min-height:36px;padding:0 8px;font-size:13px}
+ .s-clips-panel .s-stage{max-height:52dvh}
+ #keepsake .ks-swatch{width:26px;height:26px}
+ #keepsake .ks-size{width:30px;height:30px}
+ #keepsake .ks-tools{gap:6px}
+}

@@ -1,5 +1,5 @@
 const voice = new Audio(), playButton = document.querySelector('#play'), swap = document.querySelector('#swap')
-const tracks = { voice1: 'Viana · 1', voice2: 'Viana · 2', ishq: 'Ishq Bulaava', gehra: 'Gehra Hua', dhun: 'Dhun', bairan: 'Bairan', intro: 'BTS intro', promise: 'Promise', letter: 'Letter' }
+const tracks = { voice1: 'Viana · 1', voice2: 'Viana · 2', ishq: 'Ishq Bulaava', gehra: 'Gehra Hua', dhun: 'Dhun', bairan: 'Bairan', sahiba: 'Sahiba', shehzade: 'Shehzade', hosh: 'Hosh', kajal: 'Kajal', tereliye: 'Tere Liye', intro: 'BTS intro', promise: 'Promise', letter: 'Letter' }
 const picker = document.createElement('dialog')
 picker.id = 'tracks'
 picker.innerHTML = '<button autofocus>×　 Choose a track</button>'
@@ -7,7 +7,7 @@ picker.firstChild.onclick = () => picker.close()
 document.body.append(picker)
 swap.textContent = '♫ ▾'
 swap.ariaLabel = 'Change track'
-const pageSongs = ['voice1', 'ishq', 'bairan', 'voice2', 'dhun', 'voice1', 'gehra', 'dhun', 'bairan', 'ishq', 'voice2', 'intro', 'promise', 'letter']
+const pageSongs = ['voice1', 'ishq', 'bairan', 'voice2', 'dhun', 'sahiba', 'gehra', 'shehzade', 'hosh', 'kajal', 'tereliye', 'intro', 'promise', 'letter']
 let active, currentSongPage, stopped = false, loadToken = 0
 voice.loop = true
 voice.volume = .75
@@ -84,7 +84,7 @@ function memory(n, fallback) {
     function load() {
         if (!photos) return
         const pic = new Image()
-        pic.alt = ['', 'Viana in lavender', 'A kiss from Viana', 'Smiling by the window', 'Viana in class', 'Us with the bouquet', 'Holding hands beside the roses', 'Our hands and a ring', 'Viana smiling', 'Walking together with backpacks'][ids[index]]
+        pic.alt = ['', 'Viana in lavender', 'A kiss from Viana', 'Smiling by the window', 'Viana in class', 'Us with the bouquet', 'Holding hands beside the roses', 'Our hands and a ring', 'Viana smiling', 'Walking together with backpacks', 'Viana smiling in blue', 'Viana at the Tibetan monastery', 'BTS', 'Lantern-lit alley in Japan with sakura blossoms'][ids[index]]
         pic.onload = () => hug.replaceChildren(pic)
         pic.src = 'media/' + ids[index] + '.jpg'
     }
