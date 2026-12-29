@@ -1,0 +1,498 @@
+/* v2 Cozy Dreamy Scrapbook Layer — Mood palettes, 2D FX, 3D Flip Polaroids, Vinyl Player, Passport */
+
+/* Smooth per-chapter mood backgrounds */
+body{transition:background .85s ease}
+body[data-page="0"]{background:linear-gradient(170deg,#18153b,#3f346b 58%,#96658c)}
+body[data-page="1"]{background:linear-gradient(165deg,#1d224a,#4c4782 56%,#b57c9e)}
+body[data-page="2"]{background:linear-gradient(165deg,#2b214d,#604678 58%,#c68692)}
+body[data-page="3"]{background:linear-gradient(170deg,#171333,#3e2b5c 58%,#8d5478)}
+body[data-page="4"]{background:linear-gradient(165deg,#33244b,#724c76 58%,#ce8d8c)}
+body[data-page="5"]{background:linear-gradient(165deg,#2d1f47,#7a4a6e 56%,#d4907d)}
+body[data-page="6"]{background:linear-gradient(165deg,#331b42,#7c3c6f 54%,#df8aa8)}
+body[data-page="7"]{background:linear-gradient(170deg,#161b40,#3a3f75 56%,#97729e)}
+body[data-page="8"]{background:linear-gradient(165deg,#2d1e42,#7d4662 56%,#d68b7a)}
+body[data-page="9"]{background:linear-gradient(165deg,#1c284e,#46548c 56%,#a682b2)}
+body[data-page="10"]{background:linear-gradient(170deg,#1a2245,#3f4678 56%,#8d74a3)}
+body[data-page="11"]{background:radial-gradient(ellipse at bottom,#a85ec9 0%,#4b227f 48%,#190e38 100%)}
+body[data-page="11"].purple-ocean{background:radial-gradient(ellipse at bottom,#cf7df0 0%,#6329a3 46%,#1f0f45 100%)}
+body[data-page="12"]{background:linear-gradient(175deg,#311e3d 0%,#863e4a 55%,#cf7c52 100%)}
+body[data-page="13"]{background:linear-gradient(165deg,#24193f 0%,#5c3568 54%,#c47d97 100%)}
+
+/* Live 2D ambient canvas (lanterns, purple waves, bokeh, fireworks, tap sparkles) */
+#fx2d{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+ z-index:0
+}
+
+/* Cute spinning mini vinyl + dancing equalizer inside existing #player */
+#player{
+ gap:2px;
+ border:1px solid #ffffff26;
+ backdrop-filter:blur(8px);
+ -webkit-backdrop-filter:blur(8px);
+ box-shadow:0 6px 20px #140b2433
+}
+.v2-vinyl{
+ width:16px;
+ height:16px;
+ border-radius:50%;
+ background:radial-gradient(circle,#ffd0c6 0 22%,#26183b 24% 48%,#6d4d88 50% 56%,#1f1430 58% 100%);
+ border:1px solid #ffffff44;
+ flex-shrink:0;
+ margin-left:6px;
+ display:inline-block
+}
+#player.playing .v2-vinyl{animation:v2Spin 3.4s linear infinite}
+.v2-eq{
+ display:inline-flex;
+ align-items:flex-end;
+ gap:2px;
+ height:11px;
+ margin:0 2px 0 3px;
+ flex-shrink:0
+}
+.v2-eq span{
+ width:2px;
+ height:3px;
+ border-radius:2px;
+ background:#ffd0c6;
+ transition:height .2s ease
+}
+#player.playing .v2-eq span:nth-child(1){animation:v2Eq .62s ease-in-out infinite alternate}
+#player.playing .v2-eq span:nth-child(2){animation:v2Eq .48s ease-in-out .15s infinite alternate}
+#player.playing .v2-eq span:nth-child(3){animation:v2Eq .72s ease-in-out .08s infinite alternate}
+@keyframes v2Spin{to{transform:rotate(360deg)}}
+@keyframes v2Eq{from{height:3px}to{height:11px}}
+
+/* Neat inline dock right above footer — zero overlap with buttons on any phone height */
+#v2-dock{
+ position:relative;
+ z-index:2;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ width:min(94%,460px);
+ margin:4px auto 0;
+ padding:2px 0
+}
+#passport-fab{
+ display:inline-flex;
+ align-items:center;
+ gap:6px;
+ padding:7px 14px;
+ min-height:36px;
+ border-radius:999px;
+ background:#24183ce0;
+ border:1px solid #ffd4de55;
+ color:#fff5eb;
+ font:12.5px dm;
+ box-shadow:0 6px 18px #11092444;
+ backdrop-filter:blur(8px);
+ cursor:pointer;
+ transition:transform .2s ease,box-shadow .2s ease
+}
+#passport-fab:hover{transform:translateY(-2px);box-shadow:0 10px 28px #ff9eb944}
+#passport-fab.pop{animation:v2Bounce .45s cubic-bezier(.34,1.56,.64,1)}
+#sfx-toggle{
+ width:36px;
+ height:36px;
+ padding:0;
+ border-radius:50%;
+ background:#24183cd8;
+ border:1px solid #ffffff30;
+ color:#ffe8dc;
+ font-size:15px;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ backdrop-filter:blur(8px);
+ cursor:pointer;
+ flex-shrink:0
+}
+@keyframes v2Bounce{0%,100%{transform:scale(1)}45%{transform:scale(1.18)}}
+
+/* Toast notifications for unlocked stickers & secret Easter eggs */
+#v2-toast{
+ position:fixed;
+ top:max(66px,calc(env(safe-area-inset-top) + 60px));
+ left:50%;
+ transform:translate(-50%,-18px) scale(.94);
+ z-index:9995;
+ display:inline-flex;
+ align-items:center;
+ gap:10px;
+ padding:9px 16px;
+ border-radius:999px;
+ background:#281945f0;
+ border:1px solid #ffd4de77;
+ color:#fff5e8;
+ font:13px dm;
+ box-shadow:0 12px 34px #120926aa,0 0 22px #ff9eb933;
+ backdrop-filter:blur(10px);
+ opacity:0;
+ pointer-events:none;
+ max-width:min(92vw,380px);
+ white-space:nowrap;
+ transition:opacity .3s ease,transform .35s cubic-bezier(.34,1.56,.64,1)
+}
+#v2-toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+#v2-toast canvas{width:24px;height:24px;image-rendering:pixelated;flex-shrink:0}
+
+/* 3D Flip-Card Polaroid */
+.polaroid-wrap{
+ perspective:1100px;
+ position:relative;
+ display:inline-block;
+ width:100%;
+ max-width:440px;
+ margin:0 auto
+}
+.polaroid-inner{
+ position:relative;
+ transform-style:preserve-3d;
+ transition:transform .72s cubic-bezier(.22,.9,.28,1)
+}
+.polaroid-wrap.flipped .polaroid-inner{transform:rotateY(180deg)}
+.polaroid-front,.polaroid-back{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.polaroid-back{
+ position:absolute;
+ inset:0;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ padding:22px 20px;
+ border-radius:10px;
+ background:linear-gradient(160deg,#fffaf0,#f7e8e3);
+ border:10px solid #fffdf7;
+ color:#462c4d;
+ text-align:center;
+ rotate:3deg;
+ box-shadow:0 16px 40px #1a0f2e66;
+ transform:rotateY(180deg)
+}
+.polaroid-back small{
+ font:11px dm;
+ letter-spacing:2.4px;
+ color:#a86a87;
+ text-transform:uppercase
+}
+.polaroid-back p{
+ font:italic clamp(16px,2vw,20px)/1.5 f;
+ color:#3f2647;
+ margin:0
+}
+.polaroid-back canvas{width:48px;height:48px;image-rendering:pixelated;margin-top:2px}
+#flip-btn{
+ display:inline-flex;
+ align-items:center;
+ gap:5px;
+ margin:4px auto 0;
+ padding:5px 12px;
+ min-height:30px;
+ border-radius:999px;
+ background:#ffffff18;
+ border:1px solid #ffffff30;
+ color:#ffe8db;
+ font:12px dm;
+ cursor:pointer;
+ transition:background .2s ease,transform .15s ease
+}
+#flip-btn:hover{background:#ffffff28;transform:translateY(-1px)}
+
+/* Passport / Stickers Modal Tabs inside Chapters <dialog> */
+.dlg-tabs{
+ display:flex;
+ gap:6px;
+ padding:4px 0 10px;
+ border-bottom:1px solid #ffffff22;
+ margin-bottom:6px
+}
+.dlg-tabs button{
+ flex:1;
+ text-align:center!important;
+ border:1px solid #ffffff26!important;
+ border-radius:999px!important;
+ padding:7px 10px!important;
+ min-height:38px;
+ font:13px dm;
+ color:#f2e6ff;
+ background:#ffffff0d
+}
+.dlg-tabs button.active{
+ background:#ffd0c6!important;
+ color:#392340!important;
+ border-color:#ffd0c6!important;
+ font-weight:600
+}
+.stk-grid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:8px;
+ padding:8px 0 12px
+}
+.stk-cell{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:4px;
+ padding:8px 4px;
+ border-radius:14px;
+ background:#ffffff0c;
+ border:1px solid #ffffff1c;
+ font:10.5px dm;
+ color:#e4d3f099;
+ text-align:center
+}
+.stk-cell.unlocked{
+ background:#ffd0c61f;
+ border-color:#ffd0c666;
+ color:#fff5eb
+}
+.stk-cell canvas{
+ width:34px;
+ height:34px;
+ image-rendering:pixelated;
+ filter:brightness(.22) grayscale(1) opacity(.5);
+ transition:filter .3s ease
+}
+.stk-cell.unlocked canvas{filter:drop-shadow(0 0 8px #ff9eb988)}
+.coupon-list{
+ display:flex;
+ flex-direction:column;
+ gap:8px;
+ padding:8px 0 4px;
+ border-top:1px solid #ffffff1c;
+ margin-top:4px
+}
+.coupon-card{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ padding:10px 12px;
+ border-radius:14px;
+ border:1.5px dashed #ffd4de66;
+ background:linear-gradient(135deg,#ffd0c618,#c490f518);
+ color:#fff5e8;
+ font:12.5px/1.35 dm;
+ text-align:left
+}
+.coupon-card.locked{opacity:.45;border-style:solid;border-color:#ffffff22;background:#ffffff08}
+.coupon-card b{display:block;color:#ffe2cf;font-size:13px}
+
+/* Chapter 12 BTS lightstick pixel showcase */
+#bts-stick-wrap{
+ display:none;
+ flex-direction:column;
+ align-items:center;
+ gap:6px;
+ margin:8px auto 0
+}
+#bts-stick-wrap.show{display:flex;animation:mPop .4s ease}
+#bts-stick-canvas{
+ width:72px;
+ height:104px;
+ image-rendering:pixelated;
+ filter:drop-shadow(0 0 18px #c98cffcc);
+ animation:v2Wave 1.6s ease-in-out infinite alternate;
+ transform-origin:bottom center
+}
+@keyframes v2Wave{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+#seven button[aria-label="Jimin"].lit,
+#seven button.jimin-star.lit{
+ color:#ffe7a3;
+ text-shadow:0 0 18px #ffda7a,0 0 28px #c98cff
+}
+
+/* Interactive catchable leaves on Ch 13 */
+.amb.catchable{
+ pointer-events:auto!important;
+ cursor:pointer;
+ font-size:22px!important;
+ filter:drop-shadow(0 0 8px #ffb8d0cc)
+}
+.amb.catchable:active{transform:scale(1.3)}
+
+/* Scratch-off ticket & Rub-to-shine canvases inside #mini */
+.v2-scratch-wrap{
+ position:relative;
+ width:min(100%,260px);
+ height:78px;
+ margin:6px auto 2px;
+ border-radius:14px;
+ overflow:hidden;
+ border:1.5px dashed #ffd8c4aa;
+ background:linear-gradient(135deg,#fff6eb,#ffe4dc);
+ color:#3c2345;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ touch-action:none
+}
+.v2-scratch-secret{
+ font:600 13.5px/1.3 dm;
+ color:#46254a;
+ letter-spacing:.5px;
+ padding:0 10px
+}
+.v2-scratch-secret small{display:block;font:10.5px dm;color:#9b5b7a;letter-spacing:1.4px;margin-bottom:2px}
+.v2-scratch-canvas{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ touch-action:none;
+ cursor:crosshair;
+ transition:opacity .45s ease
+}
+.v2-scratch-canvas.cleared{opacity:0;pointer-events:none}
+
+/* Shine ring pad (Ch 8) */
+.v2-shine-pad{
+ position:relative;
+ width:92px;
+ height:92px;
+ margin:4px auto;
+ border-radius:50%;
+ background:radial-gradient(circle,#ffffff1c,#ffffff08);
+ border:1.5px solid #ffd99266;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:44px;
+ user-select:none;
+ touch-action:none;
+ cursor:grab
+}
+.v2-shine-pad .v2-ring-glow{
+ filter:brightness(.55) saturate(.4);
+ transition:filter .2s ease,transform .2s ease
+}
+
+/* Ch 14 Wax-seal cover above keepsake journal */
+#wax-gate{
+ position:relative;
+ z-index:1;
+ width:min(87%,960px);
+ margin:10px auto 26px;
+ padding:28px 20px;
+ border-radius:26px;
+ background:linear-gradient(160deg,#30214ecc,#472e5ccc);
+ border:1.5px solid #ffd4de44;
+ text-align:center;
+ color:#fff5dd;
+ backdrop-filter:blur(10px);
+ box-shadow:0 18px 46px #140c2955
+}
+#wax-gate button{
+ display:inline-flex;
+ flex-direction:column;
+ align-items:center;
+ gap:6px;
+ background:none;
+ border:0;
+ color:inherit;
+ cursor:pointer
+}
+#wax-gate canvas{
+ width:76px;
+ height:76px;
+ image-rendering:pixelated;
+ filter:drop-shadow(0 0 18px #ff8fb1aa);
+ animation:v2Bounce 2.4s ease-in-out infinite
+}
+#wax-gate p{margin:8px 0 0;font:14px dm;color:#ffe2d4}
+
+/* Keepsake drawing pixel-sticker bar */
+.ks-sticker-bar{
+ display:flex;
+ align-items:center;
+ gap:6px;
+ overflow-x:auto;
+ padding:6px 2px 2px;
+ margin-top:6px
+}
+.ks-sticker-bar button{
+ width:38px;
+ height:38px;
+ padding:4px;
+ border-radius:12px;
+ background:#ffffff14;
+ border:1px solid #ffffff2b;
+ flex-shrink:0;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center
+}
+.ks-sticker-bar button.active{
+ background:#ffd0c644;
+ border-color:#ffd0c6;
+ box-shadow:0 0 12px #ffd0c666
+}
+.ks-sticker-bar canvas{width:24px;height:24px;image-rendering:pixelated}
+
+/* Surprise gallery polaroid stack peek & gliding heart ribbon */
+.sg-viewport::before{
+ content:'';
+ position:absolute;
+ width:76%;
+ height:82%;
+ border-radius:12px;
+ background:#fffaf218;
+ border:1px solid #ffffff26;
+ transform:rotate(-3.5deg) translate(-6px,4px);
+ pointer-events:none;
+ z-index:0
+}
+.sg-viewport img.sg-img{position:relative;z-index:1}
+.sg-ribbon{
+ width:min(92%,420px);
+ height:6px;
+ border-radius:999px;
+ background:#ffffff22;
+ position:relative;
+ overflow:visible;
+ margin:2px auto 0
+}
+.sg-ribbon-fill{
+ height:100%;
+ border-radius:999px;
+ background:linear-gradient(90deg,#ffd0c6,#ff9eb9,#d6a4ff);
+ transition:width .25s ease
+}
+.sg-ribbon-heart{
+ position:absolute;
+ top:50%;
+ transform:translate(-50%,-50%);
+ font-size:13px;
+ color:#ffd4e5;
+ text-shadow:0 0 8px #ff8fb1;
+ transition:left .25s ease
+}
+
+/* Mobile adjustments for v2 elements (Samsung S22+) */
+@media(max-width:760px){
+ .v2-vinyl{width:13px;height:13px;margin-left:5px}
+ .v2-eq{display:none}
+ #v2-dock{margin:2px auto 0}
+ #passport-fab{padding:6px 12px;min-height:34px;font-size:12px}
+ #sfx-toggle{width:34px;height:34px;font-size:14px}
+ .stk-grid{grid-template-columns:repeat(3,1fr)}
+ .polaroid-back{padding:16px 14px;border-width:7px}
+ #wax-gate{width:min(94%,460px);padding:22px 14px}
+ #bts-stick-canvas{width:58px;height:84px}
+}
+@media(prefers-reduced-motion:reduce){
+ #fx2d{display:none}
+ #player.playing .v2-vinyl,#player.playing .v2-eq span,#bts-stick-canvas,#wax-gate canvas{animation:none!important}
+ .polaroid-inner{transition:none}
+}

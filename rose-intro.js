@@ -114,9 +114,12 @@
   status.textContent=drawn<total?`drawing rose… ${drawn} / ${total} px`:`${total} / ${total} px · bloomed ♥`
   if(drawn>=total){
    clearInterval(loopId)
+   status.textContent='Tap the bouquet to enter 🎀'
    overlay.classList.add('bloomed')
+   glow.style.cursor='pointer'
+   glow.onclick=closeIntro
    burstSparkles()
-   holdTimer=setTimeout(closeIntro,1250)
+   holdTimer=setTimeout(closeIntro,2200)
   }
  }
  frame()

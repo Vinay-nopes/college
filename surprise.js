@@ -167,6 +167,12 @@ function openSurprise(){
  function preload(i){
   if(i>=0&&i<photos.length){const pre=new Image();pre.src=photos[i]}
  }
+ // Gliding heart progress ribbon
+ const ribbon=document.createElement('div');ribbon.className='sg-ribbon'
+ const ribbonFill=document.createElement('div');ribbonFill.className='sg-ribbon-fill'
+ const ribbonHeart=document.createElement('span');ribbonHeart.className='sg-ribbon-heart';ribbonHeart.textContent='♥'
+ ribbon.append(ribbonFill,ribbonHeart)
+
  function showPhoto(i){
   if(!photos.length)return
   if(i>=photos.length){
@@ -176,6 +182,14 @@ function openSurprise(){
   }
   pIdx=Math.min(photos.length-1,Math.max(0,i))
   const isLast=pIdx===photos.length-1
+  const pct=photos.length>1?(pIdx/(photos.length-1))*100:100
+  ribbonFill.style.width=pct+'%'
+  ribbonHeart.style.left=pct+'%'
+  if(typeof window.showV2Toast==='function'){
+   if(pIdx===9)window.showV2Toast('10 memories in… already smiling ♥','ch7')
+   else if(pIdx===Math.floor(photos.length/2))window.showV2Toast('Halfway through our favorite years!','ch13')
+   else if(isLast)window.showV2Toast('Last photo — swipe right for a surprise!','ch14')
+  }
   img.src=photos[pIdx]
   img.alt=`Memory ${pIdx+1} of ${photos.length}`
   countBadge.textContent=`${pIdx+1} / ${photos.length}`
@@ -299,7 +313,7 @@ function openSurprise(){
  const gHint=document.createElement('span')
  gHint.className='sg-hint'
  gHint.textContent='Swipe right for next · Swipe left for back · Double-tap or pinch to zoom'
- photosPanel.append(viewport,gBar,gHint)
+ photosPanel.append(viewport,ribbon,gBar,gHint)
 
  // --- PHASE 2: Two Memory Video Clips (clip1.mp4 -> clip2.mp4) ---
  const clipsPanel=document.createElement('div')
@@ -497,7 +511,16 @@ function openSurprise(){
  outroStage.className='s-stage s-outro-stage'
  const outroBackBtn=document.createElement('button')
  outroBackBtn.className='s-btn s-outro-back';outroBackBtn.type='button';outroBackBtn.textContent='← Back to story'
- outroPanel.append(outroTextEl,outroStage,outroBackBtn)
+ const replayAllBtn=document.createElement('button')
+ replayAllBtn.className='s-btn s-outro-back';replayAllBtn.type='button';replayAllBtn.textContent='↺ Replay from the rose'
+ replayAllBtn.onclick=()=>{
+  try{sessionStorage.removeItem('viana_rose_intro_seen')}catch{}
+  location.hash='#1'
+  location.reload()
+ }
+ const outroBtns=document.createElement('div');outroBtns.className='s-controls'
+ outroBtns.append(outroBackBtn,replayAllBtn)
+ outroPanel.append(outroTextEl,outroStage,outroBtns)
 
  let outroTimer=0, outroVideoEl=null
  function unmountOutro(){

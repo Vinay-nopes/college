@@ -46,11 +46,14 @@ function ksId(){
 
 function renderKeepsake(n){
  const old=document.querySelector('#keepsake')
+ const oldWax=document.querySelector('#wax-gate')
  if(n!==13){
   if(old)old.remove()
+  if(oldWax)oldWax.remove()
   return
  }
  if(old)old.remove()
+ if(oldWax)oldWax.remove()
 
  const footer=document.querySelector('footer')
  const section=ksEl('section')
@@ -136,7 +139,7 @@ function renderKeepsake(n){
  const canvas=document.createElement('canvas')
  canvasWrap.append(canvas)
  const ctx=canvas.getContext('2d')
- let ink='#392340', brush=4, drawing=false, strokes=[], currentStroke=null, sized=false
+ let ink='#392340', brush=4, drawing=false, strokes=[], currentStroke=null, sized=false, stampKey=null
 
  function paintCanvas(){
   const w=canvas.width, h=canvas.height
@@ -145,7 +148,18 @@ function renderKeepsake(n){
   ctx.lineCap='round'
   ctx.lineJoin='round'
   for(const st of strokes){
-   if(!st.pts.length)continue
+   if(st.sticker&&window.PIXEL_STICKERS?.[st.sticker]){
+    const sp=window.PIXEL_STICKERS[st.sticker]
+    const px=Math.max(2,Math.round(3*st.dpr))
+    const ox=Math.round(st.x*w-(sp.w*px)/2)
+    const oy=Math.round(st.y*h-(sp.h*px)/2)
+    for(const [sx,sy,col] of sp.pts){
+     ctx.fillStyle=col
+     ctx.fillRect(ox+sx*px,oy+sy*px,px,px)
+    }
+    continue
+   }
+   if(!st.pts||!st.pts.length)continue
    ctx.strokeStyle=st.color
    ctx.fillStyle=st.color
    ctx.lineWidth=st.size*st.dpr
@@ -182,10 +196,18 @@ function renderKeepsake(n){
  canvas.addEventListener('pointerdown',e=>{
   if(!sized)sizeCanvas()
   e.preventDefault()
-  canvas.setPointerCapture(e.pointerId)
-  drawing=true
+  const pt=pointFromEvent(e)
   const dpr=Math.min(window.devicePixelRatio||1,2)
-  currentStroke={color:ink,size:brush,dpr,pts:[pointFromEvent(e)]}
+  if(stampKey){
+   strokes.push({sticker:stampKey,x:pt.x,y:pt.y,dpr})
+   if(typeof window.playChime==='function')window.playChime('tap')
+   updateDrawBtn()
+   paintCanvas()
+   return
+  }
+  try{canvas.setPointerCapture(e.pointerId)}catch{}
+  drawing=true
+  currentStroke={color:ink,size:brush,dpr,pts:[pt]}
   strokes.push(currentStroke)
   updateDrawBtn()
   paintCanvas()
@@ -265,8 +287,34 @@ function renderKeepsake(n){
   if(typeof miniBurst==='function')miniBurst(saveDrawBtn,['🎨','♥','✦'],18)
   drawWall()
  }
+ const stickerBar=ksEl('div','ks-sticker-bar')
+ const sChoices=['ch12','teddy','ch7','ch13','ch8','ch14','ch1']
+ const pickSticker=(key,btn)=>{
+  if(stampKey===key){
+   stampKey=null
+   btn.classList.remove('active')
+   drawHint.textContent='Drawing mode · finger or mouse'
+  }else{
+   stampKey=key
+   stickerBar.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===btn))
+   drawHint.textContent='Tap canvas to stamp sticker! (Tap again to draw)'
+  }
+ }
+ if(window.drawSpriteCanvas){
+  for(const key of sChoices){
+   if(!window.PIXEL_STICKERS?.[key])continue
+   const sb=ksEl('button')
+   sb.type='button'
+   sb.ariaLabel='Stamp '+key
+   sb.append(window.drawSpriteCanvas(key,2))
+   sb.onclick=()=>pickSticker(key,sb)
+   stickerBar.append(sb)
+  }
+ }
  drawActions.append(saveDrawBtn,drawHint)
- drawPanel.append(canvasWrap,tools,drawActions)
+ drawPanel.append(canvasWrap,tools)
+ if(stickerBar.children.length)drawPanel.append(stickerBar)
+ drawPanel.append(drawActions)
  section.append(drawPanel)
 
  const onResize=()=>{
@@ -390,6 +438,27 @@ function renderKeepsake(n){
   }
  }
 
+ // Cute wax-seal cover once per visit before opening the keepsake journal
+ const sealBroken=(()=>{try{return sessionStorage.getItem('viana_wax_broken')==='1'}catch{return false}})()
+ if(!sealBroken&&window.drawSpriteCanvas){
+  section.style.display='none'
+  const gate=ksEl('section')
+  gate.id='wax-gate'
+  const btn=ksEl('button')
+  btn.type='button'
+  btn.append(window.drawSpriteCanvas('ch14',5))
+  btn.append(ksEl('span','','Tap the wax seal to open our keepsake journal'))
+  btn.onclick=()=>{
+   try{sessionStorage.setItem('viana_wax_broken','1')}catch{}
+   if(typeof window.playChime==='function')window.playChime('secret')
+   if(typeof miniBurst==='function')miniBurst(btn,['♥','🌸','✨'],22)
+   gate.remove()
+   section.style.display=''
+   if(ksTab==='draw'&&!sized)sizeCanvas()
+  }
+  gate.append(btn,ksEl('p','','Write a note, draw with cute stickers, and leave replies right here ♥'))
+  document.body.insertBefore(gate,footer)
+ }
  document.body.insertBefore(section,footer)
  if(ksTab==='draw')requestAnimationFrame(sizeCanvas)
  drawWall()

@@ -17,10 +17,22 @@ function label() {
     playButton.ariaLabel = action + ' ' + tracks[active]
     playButton.title = playButton.ariaLabel
 }
+let fadeTimer = 0
+function fadeInVolume(token) {
+    clearInterval(fadeTimer)
+    voice.volume = 0.1
+    let v = 0.1
+    fadeTimer = setInterval(() => {
+        if (token !== loadToken || voice.paused) { clearInterval(fadeTimer); return }
+        v = Math.min(0.75, v + 0.08)
+        voice.volume = v
+        if (v >= 0.75) clearInterval(fadeTimer)
+    }, 55)
+}
 function start(token = loadToken) {
     if (!stopped && voice.paused) {
         const p = voice.play()
-        if (p) p.then(() => { if (token === loadToken) label() }).catch(() => { if (token === loadToken) label() })
+        if (p) p.then(() => { if (token === loadToken) { fadeInVolume(token); label() } }).catch(() => { if (token === loadToken) label() })
     }
 }
 function loadTrack(id) {
